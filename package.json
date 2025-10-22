@@ -1,0 +1,23 @@
+{
+  "name": "base-batch-day2",
+  "packageManager": "yarn@4.6.0",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "contract",
+    "web"
+  ],
+  "scripts": {
+    "web:dev": "yarn workspace web dev",
+    "web:build": "yarn workspace web build",
+    "web:start": "yarn workspace web start",
+    "contract:build": "cd contract && forge build",
+    "contract:test": "cd contract && forge test",
+    "contract:test:verbose": "cd contract && forge test -vvv",
+    "contract:deploy:sepolia": "cd contract && source .env && forge script script/Deploy.s.sol:DeployScript --rpc-url $RPC_URL --broadcast --verify --etherscan-api-key $BASESCAN_API_KEY -vvvv",
+    "contract:deploy:local": "cd contract && forge script script/Deploy.s.sol:DeployScript --rpc-url http://127.0.0.1:8545 --broadcast",
+    "contract:interact": "cd contract && forge script script/Interact.s.sol:InteractScript --rpc-url $RPC_URL --broadcast",
+    "dev": "yarn web:dev",
+    "build": "yarn contract:build && yarn web:build"
+  }
+}
